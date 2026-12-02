@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-label="Field Experience">
+  
+  <defs>
+    <linearGradient id="c04_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070D"/>
+      <stop offset="50%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#110B24"/>
+    </linearGradient>
+    <linearGradient id="c04_tri" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#FF2E88"/>
+    </linearGradient>
+    <linearGradient id="c04_title" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <radialGradient id="c04_cyanOrb" cx="15%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c04_pinkOrb" cx="85%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#FF2E88" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c04_grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#00F5FF" stroke-width="0.6" stroke-opacity="0.065"/>
+    </pattern>
+    <filter id="c04_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="c04_clip">
+      <rect x="4" y="4" width="1192" height="328" rx="12"/>
+    </clipPath>
+  </defs>
+  
+  <rect x="4" y="4" width="1192" height="328" rx="12" fill="url(#c04_bg)"/>
+  <g clip-path="url(#c04_clip)">
+    <rect x="4" y="4" width="1192" height="328" fill="url(#c04_grid)"/>
+    <rect x="4" y="4" width="1192" height="328" fill="url(#c04_cyanOrb)"/>
+    <rect x="4" y="4" width="1192" height="328" fill="url(#c04_pinkOrb)"/>
+    <rect x="4" y="6" width="1192" height="2" fill="url(#c04_tri)" opacity="0.22">
+      <animate attributeName="y" values="6;328;6" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.06;0.24;0.06" dur="6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="4" y="4" width="1192" height="328" rx="12" fill="none" stroke="url(#c04_tri)" stroke-width="1.2" stroke-opacity="0.45"/>
+  <path d="M 14 32 L 14 14 L 42 14" fill="none" stroke="#00F5FF" stroke-width="2" filter="url(#c04_glow)"/>
+  <path d="M 1158 14 L 1186 14 L 1186 32" fill="none" stroke="#FF2E88" stroke-width="2" filter="url(#c04_glow)"/>
+  <path d="M 14 304 L 14 322 L 42 322" fill="none" stroke="#8B5CF6" stroke-width="2" filter="url(#c04_glow)"/>
+  <path d="M 1158 322 L 1186 322 L 1186 304" fill="none" stroke="#00F5FF" stroke-width="2" filter="url(#c04_glow)"/>
+
+  <!-- Vertical neon timeline rail -->
+  <line x1="48" y1="42" x2="48" y2="294" stroke="url(#c04_tri)" stroke-width="2.2" filter="url(#c04_glow)"/>
+  <polygon points="48,46 56,54 48,62 40,54" fill="#070B16" stroke="#00F5FF" stroke-width="2" filter="url(#c04_glow)"/>
+  <circle cx="48" cy="54" r="2.5" fill="#00F5FF">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <polygon points="48,198 56,206 48,214 40,206" fill="#070B16" stroke="#FF2E88" stroke-width="2" filter="url(#c04_glow)"/>
+  <circle cx="48" cy="206" r="2.5" fill="#FF2E88">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Role 1 -->
+  <rect x="78" y="24" width="1096" height="136" rx="10" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="102" y="54" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">FULL-STACK WEB DEVELOPMENT INTERN</text>
+  <text x="102" y="75" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#00F5FF">Codec Technologies  <tspan fill="#64748B">·</tspan>  <tspan fill="#C4B5FD">Remote</tspan></text>
+
+  <rect x="954" y="34" width="198" height="26" rx="5" fill="#0B1326" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="1053" y="51" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#00F5FF">Jul 2025 – Aug 2025</text>
+
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
+    <text x="102" y="102"><tspan fill="#00F5FF" font-weight="700">▸ </tspan>Delivered 3+ full-stack applications using React, Node.js/Express and REST APIs.</text>
+    <text x="102" y="123"><tspan fill="#00F5FF" font-weight="700">▸ </tspan>Contributed across UI development, backend implementation and deployment pipelines.</text>
+    <text x="102" y="144"><tspan fill="#00F5FF" font-weight="700">▸ </tspan>Helped reduce average deployment time by <tspan fill="#00F5FF" font-weight="700">~30%</tspan>.</text>
+  </g>
+
+  <!-- Role 2 -->
+  <rect x="78" y="176" width="1096" height="136" rx="10" fill="#070B16" stroke="#FF2E88" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="102" y="206" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8FAFC">AI &amp; MACHINE LEARNING INTERN</text>
+  <text x="102" y="227" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#FF7AB8">Edunet Foundation · AICTE Collaboration  <tspan fill="#64748B">·</tspan>  <tspan fill="#C4B5FD">Remote</tspan></text>
+
+  <rect x="954" y="186" width="198" height="26" rx="5" fill="#0B1326" stroke="#FF2E88" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="1053" y="203" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" fill="#FF7AB8">Jun 2025 – Jul 2025</text>
+
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
+    <text x="102" y="254"><tspan fill="#FF2E88" font-weight="700">▸ </tspan>Developed a supervised ML classifier for e-waste categorisation.</text>
+    <text x="102" y="275"><tspan fill="#FF2E88" font-weight="700">▸ </tspan>Worked on data preprocessing, feature engineering and model evaluation.</text>
+    <text x="102" y="296"><tspan fill="#FF2E88" font-weight="700">▸ </tspan>Achieved <tspan fill="#FF7AB8" font-weight="700">89%+ model accuracy</tspan>.</text>
+  </g>
+</svg>
