@@ -1,18 +1,93 @@
-# 💫 About Me:
-### Hi, I'm Jinanshi 👋<br><br>I'm a **Full-Stack Developer and AI/ML Engineer** passionate about building intelligent, scalable, and impactful software solutions. I enjoy transforming ideas into real-world applications by combining modern web technologies with AI-driven innovation.<br><br>With hands-on experience across full-stack development, machine learning, and agentic AI systems, I focus on building solutions that solve practical problems and deliver measurable results.<br><br>My work spans **AI-powered customer support systems, IoT-based smart solutions, and full-stack multi-vendor platforms** — from designing backend architectures and developing intuitive interfaces to integrating intelligent automation and deploying complete applications.<br><br>I believe in learning by building, experimenting with emerging technologies, and contributing to meaningful projects.<br><br>**Currently exploring:** Agentic AI, Generative AI, RAG Systems, Machine Learning, and Scalable Full-Stack Architectures.<br><br>**Always open to:** Collaborations, open-source contributions, internships, and opportunities to build impactful technology.
 
 
-## 🌐 Socials:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/www.linkedin.com/in/jinanshi-jain-2793a1357) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:jainjinanshi18@gmail.com) 
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=for-the-badge&logo=powershell&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white) ![Nodemon](https://img.shields.io/badge/NODEMON-%23323330.svg?style=for-the-badge&logo=nodemon&logoColor=%BBDEAD) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101) ![Three js](https://img.shields.io/badge/threejs-black?style=for-the-badge&logo=three.js&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![GitLab](https://img.shields.io/badge/gitlab-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=Jinanshi9460&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=Jinanshi9460&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=Jinanshi9460&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
----
-[![](https://komarev.com/ghpvc/?username=Jinanshi9460&icon=0&color=0)](https://visitcount.itsvg.in)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+
+<!-- Jinanshi's GitHub Profile README Repository requirement: create a public repository named exactly "Jinanshi9460" and place this file at its root as README.md. --><div align="center">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090A1A,45:182848,100:4B6CB7&height=220&section=header&text=Jinanshi&fontSize=64&fontColor=FFFFFF&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20AI%2FML%20Engineer&descSize=17&descAlignY=58&animation=fadeIn" width="100%" alt="Jinanshi — Full-Stack Developer and AI/ML Engineer" />
+
+<a href="https://git.io/typing-svg"> <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=2800&pause=900&color=72DDF7&center=true&vCenter=true&width=700&lines=Building+intelligent+software+solutions;Turning+ideas+into+working+products;Exploring+Agentic+AI+%7C+RAG+%7C+Machine+Learning;Engineering+with+purpose" alt="Animated developer tagline" /> </a>
+<a href="https://linkedin.com/in/jinanshi-jain-2793a1357"> <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/> </a> <a href="mailto:jainjinanshi18@gmail.com"> <img src="https://img.shields.io/badge/Email-Get%20in%20touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/> </a> <a href="https://github.com/Jinanshi9460"> <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/> </a></div>
+> whoami
+I'm Jinanshi, a Full-Stack Developer and AI/ML Engineer pursuing a B.Tech in Artificial Intelligence, Machine Learning & Deep Learning.
+
+I enjoy engineering complete applications—from backend architecture and responsive interfaces to AI-powered workflows and real-time systems. My projects bring together full-stack development, intelligent automation, and practical problem-solving.
+
+I've independently built projects across agentic customer support, IoT-based waste management, and multi-vendor commerce. I value clean implementation, measurable outcomes, and continuous learning.
+
+🔭 Building: Full-stack applications and AI-powered systems
+🧠 Exploring: Agentic AI, Generative AI, RAG, NLP and Machine Learning
+⚙️ Core strengths: Python, React, Node.js, FastAPI and backend development
+🤝 Open to: Collaborations, open-source contributions and relevant opportunities
+> featured_projects
+A selection of projects focused on solving practical problems through software engineering.
+
+<table> <tr> <td width="50%" valign="top"> <h3>🤖 ResolveAI</h3> <p><strong>Agentic AI Customer Support System</strong></p> <p>An AI-assisted support workflow that classifies incoming tickets, retrieves relevant knowledge, drafts responses and keeps a human in the approval loop.</p> <p> <img src="https://img.shields.io/badge/Classification-~97%25-16A085?style=flat-square" alt="Approximately 97 percent classification accuracy"/> <img src="https://img.shields.io/badge/Latency-~35%25%20lower-2563EB?style=flat-square" alt="Approximately 35 percent lower response latency"/> </p> <p><sub>Python · FastAPI · Streamlit · Google Gemini · SQLite · JWT · Google OAuth</sub></p> <a href="https://github.com/Jinanshi9460/ResolveAI"><strong>Explore repository ↗</strong></a> </td> <td width="50%" valign="top"> <h3>♻️ WasteVision</h3> <p><strong>IoT Smart Waste Management Dashboard</strong></p> <p>A real-time monitoring platform for simulated smart bins, with fill-level-based collection scheduling, operational workflows and analytics.</p> <p> <img src="https://img.shields.io/badge/Monitoring-50%2B%20bins-16A085?style=flat-square" alt="More than 50 bins monitored"/> <img src="https://img.shields.io/badge/Inspection%20runs-~40%25%20fewer-2563EB?style=flat-square" alt="Approximately 40 percent fewer unnecessary inspection runs"/> </p> <p><sub>Node.js · Express · SQLite · JavaScript · JWT · Chart.js · ESP32 simulation</sub></p> <a href="https://github.com/Jinanshi9460/Waste-Vison"><strong>Explore repository ↗</strong></a> </td> </tr> <tr> <td colspan="2" valign="top"> <h3>🛍️ LOBBy</h3> <p><strong>Full-Stack Multi-Vendor Campus Marketplace</strong></p> <p>A campus-focused marketplace supporting students, vendors, delivery partners and administrators, with role-based access, payments, real-time chat and delivery verification.</p> <p> <img src="https://img.shields.io/badge/User%20roles-4-16A085?style=flat-square" alt="Four user roles"/> <img src="https://img.shields.io/badge/Payments-Razorpay%20%2B%20COD-2563EB?style=flat-square" alt="Razorpay and cash on delivery"/> </p> <p><sub>React · Node.js · Express · MongoDB Atlas · Socket.io · Razorpay · Cloudinary</sub></p> <a href="https://github.com/Jinanshi9460/Lobby"><strong>Explore repository ↗</strong></a> </td> </tr> </table>
+> technical_toolkit
+Languages
+
+<p> <img src="https://skillicons.dev/icons?i=python,javascript,cpp,java" alt="Python, JavaScript, C++, Java"/> </p>
+Frontend development
+
+<p> <img src="https://skillicons.dev/icons?i=react,html,css,tailwind,vite" alt="React, HTML, CSS, Tailwind CSS and Vite"/> </p>
+Backend development
+
+<p> <img src="https://skillicons.dev/icons?i=nodejs,express,fastapi,django" alt="Node.js, Express, FastAPI and Django"/> </p>
+Databases and tools
+
+<p> <img src="https://skillicons.dev/icons?i=mongodb,mysql,sqlite,git,github,docker" alt="MongoDB, MySQL, SQLite, Git, GitHub and Docker"/> </p>
+AI / Machine Learning and integrations
+
+<p> <img src="https://img.shields.io/badge/Machine%20Learning-Research%20%26%20Projects-FF9A3C?style=for-the-badge" alt="Machine Learning"/> <img src="https://img.shields.io/badge/Deep%20Learning-Foundations-8B5CF6?style=for-the-badge" alt="Deep Learning"/> <img src="https://img.shields.io/badge/NLP-Text%20Processing-0EA5E9?style=for-the-badge" alt="Natural Language Processing"/> <img src="https://img.shields.io/badge/RAG-Knowledge%20Retrieval-0F9D8A?style=for-the-badge" alt="Retrieval Augmented Generation"/> <img src="https://img.shields.io/badge/Google%20Gemini-API-4285F4?style=for-the-badge&logo=google" alt="Google Gemini API"/> <img src="https://img.shields.io/badge/Streamlit-Apps-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/> </p>
+> experience
+Full Stack Web Development Intern
+Codec Technologies · Remote · July 2025 – August 2025
+
+Delivered 3+ full-stack web applications using React, Node.js, Express.js and REST APIs.
+Worked across UI development, backend API implementation and deployment pipelines.
+Contributed to reducing average deployment time by approximately 30%.
+AI & Machine Learning Intern
+Edunet Foundation · AICTE Collaboration · Remote · June 2025 – July 2025
+
+Developed a supervised machine learning classifier for e-waste categorisation.
+Worked on data preprocessing, feature engineering and model evaluation.
+Achieved 89%+ model accuracy.
+> certifications_and_achievements
+IIT Kharagpur (NPTEL): Introduction to Machine Learning
+ISRO: START Programme 2026
+Smart India Hackathon: Krishi Seva agri-tech solution for farmers
+Adobe India Hackathon: Participant
+Forage: Generative AI Data Analytics Job Simulation
+IIT Bombay: Python 3.4.3 Spoken Tutorial
+Devtown: Python Zero to Hero Bootcamp
+> github_analytics
+<div align="center">
+<img src="https://github-readme-stats.vercel.app/api?username=Jinanshi9460&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" height="165" alt="Jinanshi's GitHub statistics" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Jinanshi9460&layout=compact&theme=tokyonight&hide_border=true" height="165" alt="Most used programming languages" />
+
+
+<img src="https://streak-stats.demolab.com?user=Jinanshi9460&theme=tokyonight&hide_border=true" height="165" alt="GitHub contribution streak" />
+
+</div>
+> let's_connect
+I'm interested in connecting with developers, collaborating on meaningful projects, and exploring opportunities where software engineering and AI can create real-world impact.
+
+<div align="center"> <a href="https://linkedin.com/in/jinanshi-jain-2793a1357"> <img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"/> </a> <a href="mailto:jainjinanshi18@gmail.com"> <img src="https://img.shields.io/badge/Email-Say%20hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Send an email"/> </a>
+
+
+
+<img src="https://komarev.com/ghpvc/?username=Jinanshi9460&style=for-the-badge&color=6C63FF&label=PROFILE+VIEWS" alt="Profile views"/>
+
+
+
+<sub>Designed with curiosity, built with code. ✨</sub>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4B6CB7,55:182848,100:090A1A&height=110&section=footer" width="100%" alt="" />
+
+</div>
+
+
+
+
+⋮⋮⋮⋮
