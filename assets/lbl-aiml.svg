@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 28" width="280" height="28" role="img" aria-label="AI / ML &amp; AGENTIC SYSTEMS">
+  <rect x="1" y="1" width="278" height="26" rx="6" fill="#0E101A" stroke="#FB7185" stroke-opacity="0.65" stroke-width="1.2"/>
+  <circle cx="16" cy="14" r="3" fill="#FB7185">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="148" y="18" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#F8FAFC">AI / ML &amp; AGENTIC SYSTEMS</text>
+</svg>

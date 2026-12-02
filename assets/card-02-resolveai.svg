@@ -1,109 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 340" width="590" height="340" role="img" aria-label="ResolveAI — Agentic AI Customer Support System">
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 330" width="590" height="330" role="img" aria-label="ResolveAI — Agentic AI Customer Support System">
   <defs>
-    <linearGradient id="b01_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05070D"/>
-      <stop offset="50%" stop-color="#0B1020"/>
-      <stop offset="100%" stop-color="#110B24"/>
+    <linearGradient id="bp1_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061224"/><stop offset="100%" stop-color="#0B1E38"/>
     </linearGradient>
-    <linearGradient id="b01_tri" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00F5FF"/>
-      <stop offset="50%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#FF2E88"/>
-    </linearGradient>
-    <linearGradient id="b01_title" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F8FAFC"/>
-      <stop offset="60%" stop-color="#E0F7FA"/>
-      <stop offset="100%" stop-color="#C4B5FD"/>
-    </linearGradient>
-    <radialGradient id="b01_cyanOrb" cx="15%" cy="25%" r="45%">
-      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="b01_pinkOrb" cx="85%" cy="75%" r="45%">
-      <stop offset="0%" stop-color="#FF2E88" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="b01_grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#00F5FF" stroke-width="0.6" stroke-opacity="0.065"/>
+    <pattern id="bp1_cad" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" stroke-width="0.5" stroke-opacity="0.11"/>
     </pattern>
-    <filter id="b01_glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <clipPath id="b01_clip">
-      <rect x="4" y="4" width="582" height="332" rx="12"/>
-    </clipPath>
+    <clipPath id="bp1_clip"><rect x="2" y="2" width="586" height="326" rx="12"/></clipPath>
   </defs>
-  
-  <rect x="4" y="4" width="582" height="332" rx="12" fill="url(#b01_bg)"/>
-  <g clip-path="url(#b01_clip)">
-    <rect x="4" y="4" width="582" height="332" fill="url(#b01_grid)"/>
-    <rect x="4" y="4" width="582" height="332" fill="url(#b01_cyanOrb)"/>
-    <rect x="4" y="4" width="582" height="332" fill="url(#b01_pinkOrb)"/>
-    <rect x="4" y="6" width="582" height="2" fill="url(#b01_tri)" opacity="0.22">
-      <animate attributeName="y" values="6;332;6" dur="5.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.06;0.24;0.06" dur="5.5s" repeatCount="indefinite"/>
+  <rect x="2" y="2" width="586" height="326" rx="12" fill="url(#bp1_bg)" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.3"/>
+  <g clip-path="url(#bp1_clip)">
+    <rect x="2" y="2" width="586" height="326" fill="url(#bp1_cad)"/>
+    <!-- Animated CAD flow pulse along top border -->
+    <rect x="0" y="2" width="110" height="2" fill="#38BDF8" opacity="0.85">
+      <animate attributeName="x" values="-110;590" dur="3.8s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <rect x="4" y="4" width="582" height="332" rx="12" fill="none" stroke="url(#b01_tri)" stroke-width="1.2" stroke-opacity="0.45"/>
-  <path d="M 14 32 L 14 14 L 42 14" fill="none" stroke="#00F5FF" stroke-width="2" filter="url(#b01_glow)"/>
-  <path d="M 548 14 L 576 14 L 576 32" fill="none" stroke="#FF2E88" stroke-width="2" filter="url(#b01_glow)"/>
-  <path d="M 14 308 L 14 326 L 42 326" fill="none" stroke="#8B5CF6" stroke-width="2" filter="url(#b01_glow)"/>
-  <path d="M 548 326 L 576 326 L 576 308" fill="none" stroke="#00F5FF" stroke-width="2" filter="url(#b01_glow)"/>
+  <!-- CAD Crosshairs -->
+  <path d="M 16 10 L 16 22 M 10 16 L 22 16" stroke="#38BDF8" stroke-width="1.3" opacity="0.75"/>
+  <path d="M 574 10 L 574 22 M 568 16 L 580 16" stroke="#FBBF24" stroke-width="1.3" opacity="0.75"/>
 
-  <!-- Top badge -->
-  <rect x="26" y="24" width="210" height="24" rx="5" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.7" stroke-width="1"/>
-  <circle cx="39" cy="36" r="3" fill="#00F5FF">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="50" y="40" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#00F5FF">01 // AGENTIC AI</text>
+  <rect x="26" y="24" width="214" height="24" rx="4" fill="#06101F" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1"/>
+  <circle cx="39" cy="36" r="3" fill="#38BDF8"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+  <text x="50" y="40" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="700" letter-spacing="1" fill="#38BDF8">SPEC 01 // AGENTIC AI</text>
 
-  <!-- Chromatic project title -->
-  <text x="25" y="88" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#00F5FF" opacity="0.32">ResolveAI</text>
-  <text x="28" y="88" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#FF2E88" opacity="0.28">ResolveAI</text>
-  <text x="26.5" y="88" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="url(#b01_title)" filter="url(#b01_glow)">ResolveAI</text>
+  <text x="26" y="84" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="29" font-weight="800" fill="#F8FAFC">ResolveAI</text>
+  <text x="26" y="107" font-family="Consolas, 'Courier New', monospace" font-size="13.5" font-weight="700" fill="#38BDF8">Agentic AI Customer Support System</text>
+  <line x1="26" y1="118" x2="564" y2="118" stroke="#38BDF8" stroke-dasharray="4 3" stroke-opacity="0.4" stroke-width="1"/>
 
-  <text x="26" y="112" font-family="Consolas, 'Courier New', monospace" font-size="13.5" font-weight="700" fill="#C4B5FD">Agentic AI Customer Support System</text>
-  <line x1="26" y1="122" x2="564" y2="122" stroke="url(#b01_tri)" stroke-opacity="0.35" stroke-width="1"/>
-
-  <text x="26" y="142" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#CBD5E1">AI ticket workflow: classify → retrieve knowledge via RAG →</text>
-  <text x="26" y="163" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#CBD5E1">draft a response → human-in-the-loop approval portal.</text>
-
-  <!-- Metric pills & Stack chips -->
+  <text x="26" y="138" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#CBD5E1">AI ticket workflow: classify → retrieve knowledge via RAG →</text>
+  <text x="26" y="159" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#CBD5E1">draft a response → human-in-the-loop approval portal.</text>
   
-    <rect x="26" y="200" width="184" height="24" rx="5" fill="#070B16" stroke="#FF2E88" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="36" cy="212" r="2.3" fill="#FF2E88"/>
-    <text x="44" y="216" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">~97% Accuracy (8+ Cats)</text>
-    <rect x="218" y="200" width="149" height="24" rx="5" fill="#070B16" stroke="#FF2E88" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="228" cy="212" r="2.3" fill="#FF2E88"/>
-    <text x="236" y="216" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">~35% Lower Latency</text>
-    <rect x="375" y="200" width="99" height="24" rx="5" fill="#070B16" stroke="#FF2E88" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="385" cy="212" r="2.3" fill="#FF2E88"/>
-    <text x="393" y="216" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">JWT + OAuth</text>
+    <rect x="26" y="194" width="184" height="24" rx="5" fill="#06101F" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="36" cy="206" r="2.3" fill="#FBBF24"/>
+    <text x="44" y="210" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">~97% Accuracy (8+ Cats)</text>
+    <rect x="218" y="194" width="149" height="24" rx="5" fill="#06101F" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="228" cy="206" r="2.3" fill="#FBBF24"/>
+    <text x="236" y="210" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">~35% Lower Latency</text>
+    <rect x="375" y="194" width="99" height="24" rx="5" fill="#06101F" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="385" cy="206" r="2.3" fill="#FBBF24"/>
+    <text x="393" y="210" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">JWT + OAuth</text>
   
-    <rect x="26" y="240" width="64" height="24" rx="5" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="36" cy="252" r="2.3" fill="#00F5FF"/>
-    <text x="44" y="256" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">Python</text>
-    <rect x="98" y="240" width="71" height="24" rx="5" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="108" cy="252" r="2.3" fill="#00F5FF"/>
-    <text x="116" y="256" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">FastAPI</text>
-    <rect x="177" y="240" width="64" height="24" rx="5" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="187" cy="252" r="2.3" fill="#00F5FF"/>
-    <text x="195" y="256" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">Gemini</text>
-    <rect x="249" y="240" width="85" height="24" rx="5" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="259" cy="252" r="2.3" fill="#00F5FF"/>
-    <text x="267" y="256" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">Streamlit</text>
-    <rect x="342" y="240" width="64" height="24" rx="5" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="352" cy="252" r="2.3" fill="#00F5FF"/>
-    <text x="360" y="256" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">SQLite</text>
+    <rect x="26" y="232" width="64" height="24" rx="5" fill="#06101F" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="36" cy="244" r="2.3" fill="#38BDF8"/>
+    <text x="44" y="248" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">Python</text>
+    <rect x="98" y="232" width="71" height="24" rx="5" fill="#06101F" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="108" cy="244" r="2.3" fill="#38BDF8"/>
+    <text x="116" y="248" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">FastAPI</text>
+    <rect x="177" y="232" width="64" height="24" rx="5" fill="#06101F" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="187" cy="244" r="2.3" fill="#38BDF8"/>
+    <text x="195" y="248" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">Gemini</text>
+    <rect x="249" y="232" width="85" height="24" rx="5" fill="#06101F" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="259" cy="244" r="2.3" fill="#38BDF8"/>
+    <text x="267" y="248" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">Streamlit</text>
+    <rect x="342" y="232" width="64" height="24" rx="5" fill="#06101F" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="352" cy="244" r="2.3" fill="#38BDF8"/>
+    <text x="360" y="248" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="600" fill="#E2E8F0">SQLite</text>
 
-  <!-- CTA button -->
-  <rect x="26" y="286" width="186" height="32" rx="6" fill="#0B1326" stroke="url(#b01_tri)" stroke-width="1.3" filter="url(#b01_glow)"/>
-  <text x="119" y="307" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#00F5FF">[ VIEW SOURCE ↗ ]</text>
-
-  <text x="562" y="307" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#64748B">CLICK CARD TO OPEN REPO</text>
+  <rect x="26" y="278" width="186" height="32" rx="6" fill="#071830" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="119" y="299" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#38BDF8">[ VIEW SOURCE ↗ ]</text>
+  <text x="562" y="299" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#64748B">BLUEPRINT // CLICK TO OPEN</text>
 </svg>

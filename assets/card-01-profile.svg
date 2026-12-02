@@ -1,106 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 376" width="1200" height="376" role="img" aria-label="System Profile">
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="System Profile">
   <defs>
-    <linearGradient id="c01_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05070D"/>
-      <stop offset="50%" stop-color="#0B1020"/>
-      <stop offset="100%" stop-color="#110B24"/>
+    <linearGradient id="t01_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C0A"/><stop offset="100%" stop-color="#0E1A14"/>
     </linearGradient>
-    <linearGradient id="c01_tri" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00F5FF"/>
-      <stop offset="50%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#FF2E88"/>
-    </linearGradient>
-    <linearGradient id="c01_title" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F8FAFC"/>
-      <stop offset="60%" stop-color="#E0F7FA"/>
-      <stop offset="100%" stop-color="#C4B5FD"/>
-    </linearGradient>
-    <radialGradient id="c01_cyanOrb" cx="15%" cy="25%" r="45%">
-      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="c01_pinkOrb" cx="85%" cy="75%" r="45%">
-      <stop offset="0%" stop-color="#FF2E88" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="c01_grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#00F5FF" stroke-width="0.6" stroke-opacity="0.065"/>
+    <pattern id="t01_scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#10B981" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
-    <filter id="c01_glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <clipPath id="c01_clip">
-      <rect x="4" y="4" width="1192" height="368" rx="12"/>
-    </clipPath>
+    <clipPath id="t01_clip"><rect x="2" y="2" width="1196" height="356" rx="12"/></clipPath>
   </defs>
-  
-  <rect x="4" y="4" width="1192" height="368" rx="12" fill="url(#c01_bg)"/>
-  <g clip-path="url(#c01_clip)">
-    <rect x="4" y="4" width="1192" height="368" fill="url(#c01_grid)"/>
-    <rect x="4" y="4" width="1192" height="368" fill="url(#c01_cyanOrb)"/>
-    <rect x="4" y="4" width="1192" height="368" fill="url(#c01_pinkOrb)"/>
-    <rect x="4" y="6" width="1192" height="2" fill="url(#c01_tri)" opacity="0.22">
-      <animate attributeName="y" values="6;368;6" dur="7s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.06;0.24;0.06" dur="7s" repeatCount="indefinite"/>
-    </rect>
+  <rect x="2" y="2" width="1196" height="356" rx="12" fill="url(#t01_bg)" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.3"/>
+  <g clip-path="url(#t01_clip)">
+    <rect x="2" y="2" width="1196" height="356" fill="url(#t01_scan)"/>
+    <!-- Matrix pulse dots -->
+    <circle cx="595" cy="40" r="2" fill="#10B981" opacity="0.4"><animate attributeName="cy" values="20;340" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="603" cy="120" r="2" fill="#34D399" opacity="0.35"><animate attributeName="cy" values="20;340" dur="3.8s" repeatCount="indefinite"/></circle>
   </g>
-  <rect x="4" y="4" width="1192" height="368" rx="12" fill="none" stroke="url(#c01_tri)" stroke-width="1.2" stroke-opacity="0.45"/>
-  <path d="M 14 32 L 14 14 L 42 14" fill="none" stroke="#00F5FF" stroke-width="2" filter="url(#c01_glow)"/>
-  <path d="M 1158 14 L 1186 14 L 1186 32" fill="none" stroke="#FF2E88" stroke-width="2" filter="url(#c01_glow)"/>
-  <path d="M 14 344 L 14 362 L 42 362" fill="none" stroke="#8B5CF6" stroke-width="2" filter="url(#c01_glow)"/>
-  <path d="M 1158 362 L 1186 362 L 1186 344" fill="none" stroke="#00F5FF" stroke-width="2" filter="url(#c01_glow)"/>
 
-  <!-- Left YAML terminal card -->
-  <rect x="28" y="24" width="560" height="328" rx="10" fill="#070B16" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
-  <rect x="28" y="24" width="560" height="32" rx="10" fill="#0B1326"/>
-  <line x1="28" y1="56" x2="588" y2="56" stroke="#00F5FF" stroke-opacity="0.25" stroke-width="1"/>
-  <circle cx="48" cy="40" r="4.5" fill="#FF2E88"/>
-  <circle cx="64" cy="40" r="4.5" fill="#8B5CF6"/>
-  <circle cx="80" cy="40" r="4.5" fill="#00F5FF"/>
-  <text x="102" y="44" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#9CA3AF">jinanshi@cyberdeck:~/profile.yaml</text>
-
-  <text x="52" y="78" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#8B5CF6" font-weight="700">name:</tspan> <tspan fill="#F8FAFC">Jinanshi</tspan></text>
-  <text x="52" y="101" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#8B5CF6" font-weight="700">role:</tspan> <tspan fill=""></tspan></text>
-  <text x="52" y="124" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#FF2E88">  - </tspan><tspan fill="#C4B5FD">Full-Stack Developer</tspan></text>
-  <text x="52" y="147" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#FF2E88">  - </tspan><tspan fill="#C4B5FD">AI / ML Engineer</tspan></text>
-  <text x="52" y="170" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#8B5CF6" font-weight="700">education:</tspan> <tspan fill="#E2E8F0">B.Tech — AI, ML &amp; Deep Learning</tspan></text>
-  <text x="52" y="193" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#8B5CF6" font-weight="700">focus:</tspan> <tspan fill=""></tspan></text>
-  <text x="52" y="216" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#FF2E88">  - </tspan><tspan fill="#00F5FF">Agentic AI &amp; Generative AI</tspan></text>
-  <text x="52" y="239" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#FF2E88">  - </tspan><tspan fill="#00F5FF">Retrieval-Augmented Generation (RAG)</tspan></text>
-  <text x="52" y="262" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#FF2E88">  - </tspan><tspan fill="#00F5FF">Machine Learning &amp; NLP</tspan></text>
-  <text x="52" y="285" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#FF2E88">  - </tspan><tspan fill="#00F5FF">Scalable Backend &amp; Full-Stack Systems</tspan></text>
-  <text x="52" y="308" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#8B5CF6" font-weight="700">style:</tspan> <tspan fill="#FF7AB8">Build • Measure • Iterate</tspan></text>
-  <text x="52" y="331" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#8B5CF6" font-weight="700">status:</tspan> <tspan fill="#34D399">Open to collaborations &amp; opportunities</tspan></text>
-  <!-- Blinking terminal cursor -->
-  <rect x="402" y="319" width="8" height="15" fill="#00F5FF">
-    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  <!-- Left Shell Window -->
+  <rect x="24" y="20" width="560" height="320" rx="9" fill="#060A08" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.1"/>
+  <rect x="24" y="20" width="560" height="30" rx="9" fill="#0D1914"/>
+  <line x1="24" y1="50" x2="584" y2="50" stroke="#10B981" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="44" y="39" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#34D399">$ cat ~/jinanshi/profile.yaml</text>
+  <text x="48" y="72" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#10B981" font-weight="700">name:</tspan> <tspan fill="#F8FAFC">Jinanshi</tspan></text>
+  <text x="48" y="94" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#10B981" font-weight="700">role:</tspan> <tspan fill=""></tspan></text>
+  <text x="48" y="116" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#F59E0B">  - </tspan><tspan fill="#34D399">Full-Stack Developer</tspan></text>
+  <text x="48" y="138" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#F59E0B">  - </tspan><tspan fill="#34D399">AI / ML Engineer</tspan></text>
+  <text x="48" y="160" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#10B981" font-weight="700">education:</tspan> <tspan fill="#E2E8F0">B.Tech — AI, ML &amp; Deep Learning</tspan></text>
+  <text x="48" y="182" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#10B981" font-weight="700">focus:</tspan> <tspan fill=""></tspan></text>
+  <text x="48" y="204" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#F59E0B">  - </tspan><tspan fill="#6EE7B7">Agentic AI &amp; Generative AI</tspan></text>
+  <text x="48" y="226" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#F59E0B">  - </tspan><tspan fill="#6EE7B7">Retrieval-Augmented Generation (RAG)</tspan></text>
+  <text x="48" y="248" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#F59E0B">  - </tspan><tspan fill="#6EE7B7">Machine Learning &amp; NLP</tspan></text>
+  <text x="48" y="270" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#F59E0B">  - </tspan><tspan fill="#6EE7B7">Scalable Backend &amp; Full-Stack Systems</tspan></text>
+  <text x="48" y="292" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#10B981" font-weight="700">style:</tspan> <tspan fill="#FBBF24">Build • Measure • Iterate</tspan></text>
+  <text x="48" y="314" font-family="Consolas, 'Courier New', monospace" font-size="13.5"><tspan fill="#10B981" font-weight="700">status:</tspan> <tspan fill="#34D399">Open to collaborations &amp; opportunities</tspan></text>
+  <rect x="402" y="302" width="8" height="15" fill="#10B981">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Right Bio + Directive panel -->
-  <rect x="610" y="24" width="562" height="196" rx="10" fill="#070B16" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.2"/>
-  <text x="634" y="54" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.5" fill="#00F5FF">// SYSTEM BRIEF</text>
-  <line x1="634" y1="64" x2="1148" y2="64" stroke="url(#c01_tri)" stroke-opacity="0.35" stroke-width="1"/>
-  <g font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" fill="#E2E8F0">
-    <text x="634" y="92">I build practical software that connects intelligent automation</text>
-    <text x="634" y="116">with dependable application engineering. My work spans agentic</text>
-    <text x="634" y="140">customer-support workflows, IoT monitoring systems and</text>
-    <text x="634" y="164">multi-vendor platforms — taking products from architecture</text>
-    <text x="634" y="188">and APIs through to interface, integrations and delivery.</text>
+  <!-- Right System Brief + Active Process -->
+  <rect x="612" y="20" width="564" height="190" rx="9" fill="#060A08" stroke="#34D399" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="636" y="48" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#10B981">&gt;_ SYSTEM_BRIEF.md</text>
+  <line x1="636" y1="58" x2="1152" y2="58" stroke="#10B981" stroke-opacity="0.25" stroke-width="1"/>
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" fill="#D1FAE5">
+    <text x="636" y="85">I build practical software that connects intelligent automation</text>
+    <text x="636" y="109">with dependable application engineering. My work spans agentic</text>
+    <text x="636" y="133">customer-support workflows, IoT monitoring systems and</text>
+    <text x="636" y="157">multi-vendor platforms — taking products from architecture</text>
+    <text x="636" y="181">and APIs through to interface, integrations and delivery.</text>
   </g>
 
-  <rect x="610" y="236" width="562" height="116" rx="10" fill="#070B16" stroke="#FF2E88" stroke-opacity="0.45" stroke-width="1.2"/>
-  <circle cx="638" cy="262" r="4" fill="#FF2E88" filter="url(#c01_glow)">
-    <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  <rect x="612" y="226" width="564" height="114" rx="9" fill="#060A08" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.1"/>
+  <circle cx="640" cy="252" r="4" fill="#F59E0B">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.7s" repeatCount="indefinite"/>
   </circle>
-  <text x="652" y="266" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.5" fill="#FF7AB8">CURRENT DIRECTIVE</text>
-  <g font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#CBD5E1">
-    <text x="634" y="294">Building stronger AI-enabled products, exploring agentic</text>
-    <text x="634" y="316">workflows, and improving reliability &amp; scalability of</text>
-    <text x="634" y="338">full-stack applications.</text>
+  <text x="654" y="256" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" fill="#FBBF24">PROCESS // CURRENT_FOCUS</text>
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14" fill="#E2E8F0">
+    <text x="636" y="284">Building stronger AI-enabled products, exploring agentic</text>
+    <text x="636" y="306">workflows, and improving reliability &amp; scalability of</text>
+    <text x="636" y="328">full-stack applications.</text>
   </g>
 </svg>
