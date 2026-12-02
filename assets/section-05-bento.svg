@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 368" width="1200" height="368" role="img" aria-label="05 // Certifications and Recognition">
+  <rect x="2" y="2" width="1196" height="364" rx="14" fill="#101218" stroke="#272A36" stroke-width="1.5"/>
+  <text x="26" y="38" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="1.5" fill="#F4F4F5">05  <tspan fill="#F59E0B">•</tspan>  CERTIFICATIONS &amp; RECOGNITION</text>
+  <rect x="976" y="18" width="200" height="28" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="1076" y="36" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#FCD34D">★ HONORS &amp; PROGRAMS</text>
+  <line x1="24" y1="52" x2="1176" y2="52" stroke="#272A36" stroke-width="1"/>
+  
+    <rect x="24" y="64" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="54" cy="94" r="17" fill="#101218" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
+    <polygon points="54,87 63,92 54,97 45,92" fill="none" stroke="#F59E0B" stroke-width="1.6"/>
+    <path d="M 49 95 V 100 Q 54 103 59 100 V 95" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="84" y="88" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F59E0B">IIT KHARAGPUR · NPTEL</text>
+    <text x="84" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">Introduction to Machine Learning</text>
+
+    <rect x="610" y="64" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="640" cy="94" r="17" fill="#101218" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M 640 85 C 645 91, 645 98, 640 102 C 635 98, 635 91, 640 85 Z" fill="none" stroke="#38BDF8" stroke-width="1.7"/>
+      <circle cx="640" cy="93" r="2" fill="#38BDF8"/>
+    <text x="670" y="88" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#38BDF8">INDIAN SPACE RESEARCH ORGANISATION</text>
+    <text x="670" y="109" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">ISRO START Programme 2026</text>
+
+    <rect x="24" y="136" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="54" cy="166" r="17" fill="#101218" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M 48 159 H 60 V 165 C 60 169, 48 169, 48 165 Z M 54 168 V 173 M 50 173 H 58" fill="none" stroke="#10B981" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="84" y="160" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#10B981">SMART INDIA HACKATHON</text>
+    <text x="84" y="181" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">Krishi Seva — agri-tech solution for farmers</text>
+
+    <rect x="610" y="136" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="640" cy="166" r="17" fill="#101218" stroke="#F43F5E" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M 640 158 L 642.5 163.5 L 648 166 L 642.5 168.5 L 640 174 L 637.5 168.5 L 632 166 L 637.5 163.5 Z" fill="#F43F5E" opacity="0.9"/>
+    <text x="670" y="160" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F43F5E">ADOBE INDIA HACKATHON · UNSTOP</text>
+    <text x="670" y="181" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">National Hackathon Participant</text>
+
+    <rect x="24" y="208" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="54" cy="238" r="17" fill="#101218" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M 54 230 L 56.5 235.5 L 62 238 L 56.5 240.5 L 54 246 L 51.5 240.5 L 46 238 L 51.5 235.5 Z" fill="#A78BFA" opacity="0.9"/>
+    <text x="84" y="232" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#A78BFA">FORAGE</text>
+    <text x="84" y="253" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">Generative AI Data Analytics Job Simulation</text>
+
+    <rect x="610" y="208" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="640" cy="238" r="17" fill="#101218" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <polygon points="640,231 649,236 640,241 631,236" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+    <path d="M 635 239 V 244 Q 640 247 645 244 V 239" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="670" y="232" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#38BDF8">IIT BOMBAY</text>
+    <text x="670" y="253" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">Python Spoken Tutorial</text>
+
+    <rect x="24" y="280" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="54" cy="310" r="17" fill="#101218" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
+    <polygon points="54,303 63,308 54,313 45,308" fill="none" stroke="#F59E0B" stroke-width="1.6"/>
+    <path d="M 49 311 V 316 Q 54 319 59 316 V 311" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="84" y="304" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F59E0B">DEVTOWN</text>
+    <text x="84" y="325" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">Python Zero to Hero Bootcamp</text>
+
+    <rect x="610" y="280" width="566" height="60" rx="10" fill="#181A22" stroke="#272A36" stroke-width="1.2"/>
+    <circle cx="640" cy="310" r="17" fill="#101218" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M 634 303 H 646 V 309 C 646 313, 634 313, 634 309 Z M 640 312 V 317 M 636 317 H 644" fill="none" stroke="#10B981" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="670" y="304" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#10B981">VERIFIED PORTFOLIO</text>
+    <text x="670" y="325" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F4F5">07 Programs, Hackathons &amp; Simulations</text>
+</svg>
