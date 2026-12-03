@@ -122,7 +122,7 @@ PROFILE = {
         ("q", "Hey Jinanshi! What are you building right now?"),
         ("a", "Shipping full-stack apps & agentic AI workflows like ResolveAI."),
         ("q", "What is your core engineering stack?"),
-        ("a", "Python, FastAPI, React, Node.js, MongoDB & RAG with Gemini API."),
+        ("a", "C++ & DSA (graphs, DP, trees & STL), paired with Python, FastAPI, React & Node.js."),
         ("q", "Any measurable impact from your internships?"),
         ("a", "3+ apps & ~30% faster deploys at Codec; 89%+ ML accuracy at Edunet."),
         ("q", "What keeps you curious outside coursework?"),
