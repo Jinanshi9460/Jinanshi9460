@@ -52,12 +52,6 @@
   <img src="./profile/cards/dark/09-achievements.svg" width="100%" alt="GitHub Achievements"/>
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/10-coding-platforms.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/light/10-coding-platforms.svg"/>
-  <img src="./profile/cards/dark/10-coding-platforms.svg" width="100%" alt="Competitive Programming Platforms"/>
-</picture>
-
 <a href="https://github.com/Jinanshi9460/ResolveAI"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/11-project-1.svg"/><source media="(prefers-color-scheme: light)" srcset="./profile/cards/light/11-project-1.svg"/><img src="./profile/cards/dark/11-project-1.svg" width="49%" alt="ResolveAI"/></picture></a> <a href="https://github.com/Jinanshi9460/Waste-Vison"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/11-project-2.svg"/><source media="(prefers-color-scheme: light)" srcset="./profile/cards/light/11-project-2.svg"/><img src="./profile/cards/dark/11-project-2.svg" width="49%" alt="Waste-Vison"/></picture></a>
 <a href="https://github.com/Jinanshi9460/Lobby"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/11-project-3.svg"/><source media="(prefers-color-scheme: light)" srcset="./profile/cards/light/11-project-3.svg"/><img src="./profile/cards/dark/11-project-3.svg" width="49%" alt="Lobby"/></picture></a> <a href="https://github.com/Jinanshi9460/E-waste-generation-classification"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/11-project-4.svg"/><source media="(prefers-color-scheme: light)" srcset="./profile/cards/light/11-project-4.svg"/><img src="./profile/cards/dark/11-project-4.svg" width="49%" alt="E-waste-generation-classification"/></picture></a>
 
