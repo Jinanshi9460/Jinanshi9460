@@ -637,7 +637,7 @@ def fetch_avatar_and_tiles(username: str) -> tuple[str, str, list[tuple[float, f
         draw.pieslice((44, 134, 196, 250), 180, 360, fill=(255, 212, 92))
 
     def make_circle_b64(size: int) -> str:
-        resized = img.resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
+        resized = img.resize((size, size), Image.Resampling.LANCZOS).quantize(colors=96).convert("RGBA")
         mask = Image.new("L", (size, size), 0)
         ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
         resized.putalpha(mask)
@@ -645,13 +645,13 @@ def fetch_avatar_and_tiles(username: str) -> tuple[str, str, list[tuple[float, f
         resized.save(buf, format="PNG", optimize=True)
         return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
-    large_b64 = make_circle_b64(192)
+    large_b64 = make_circle_b64(188)
     mini_b64 = make_circle_b64(48)
 
     sample_img = img.resize((192, 192), Image.Resampling.BILINEAR)
     px = sample_img.load()
     tiles: list[tuple[float, float, str]] = []
-    step = 7.8
+    step = 9.0
     r_lim = 92.0
     y = -90.0
     while y <= 90.0:
@@ -800,16 +800,29 @@ def render_card_01(fm: FontManager, th: Theme, icons: dict, data: dict, cal: dic
             f'</g></g>'
         )
 
+    # Group ~320 tiles into 24 sector clusters so mobile GPUs animate 24 layers instead of 400+
     rng = random.Random(9460)
-    tile_els = []
+    clusters: dict[int, list[tuple[float, float, str]]] = {}
     for (tx, ty, tcol) in tiles:
-        dx = rng.randint(-190, 190)
-        dy = rng.randint(-190, 190)
-        rot = rng.randint(-260, 260)
-        delay = round(rng.uniform(0.0, 1.3), 2)
+        ang_bin = int(((math.atan2(ty, tx) + math.pi) / (2 * math.pi)) * 12) % 12
+        rad_bin = 0 if (tx * tx + ty * ty) < (52.0 * 52.0) else 1
+        clusters.setdefault(ang_bin * 2 + rad_bin, []).append((tx, ty, tcol))
+
+    tile_els = []
+    for cid, c_tiles in sorted(clusters.items()):
+        mx = sum(t[0] for t in c_tiles) / len(c_tiles)
+        my = sum(t[1] for t in c_tiles) / len(c_tiles)
+        dx = rng.randint(-170, 170)
+        dy = rng.randint(-170, 170)
+        rot = rng.randint(-180, 180)
+        delay = round((cid % 12) * 0.08, 2)
+        rects = "".join(
+            f'<rect x="{tx - mx - 4.4:.1f}" y="{ty - my - 4.4:.1f}" width="8.8" height="8.8" rx="1.8" fill="{tcol}"/>'
+            for (tx, ty, tcol) in c_tiles
+        )
         tile_els.append(
-            f'<rect class="mt" x="{cx + tx - 3.9:.1f}" y="{cy + ty - 3.9:.1f}" width="7.8" height="7.8" rx="1.6" '
-            f'fill="{tcol}" style="--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--d:{delay}s"/>'
+            f'<g transform="translate({cx + mx:.1f},{cy + my:.1f})">'
+            f'<g class="mt" style="--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--d:{delay}s">{rects}</g></g>'
         )
 
     rx = 455
@@ -884,7 +897,7 @@ def render_card_01(fm: FontManager, th: Theme, icons: dict, data: dict, cal: dic
 
     css = f"""
     .spin {{ transform-origin: {cx}px {cy}px; animation: spinRing 12s linear infinite; }}
-    .mt {{ transform-box: fill-box; transform-origin: center; animation: tileLoop 14s cubic-bezier(.22,.61,.36,1) infinite; animation-delay: var(--d); }}
+    .mt {{ animation: tileLoop 14s cubic-bezier(.22,.61,.36,1) infinite; animation-delay: var(--d); }}
     .av-real {{ animation: photoLoop 14s ease-in-out infinite; }}
     .sweep {{ animation: scanSweep 14s ease-in-out infinite; }}
     .cursor {{ animation: blink 0.85s steps(2, start) infinite; }}
@@ -1048,9 +1061,6 @@ def render_card_03(fm: FontManager, th: Theme, icons: dict) -> str:
       <stop offset="58%" stop-color="#ECE5D8"/>
       <stop offset="100%" stop-color="#B7AD9E"/>
     </radialGradient>
-    <filter id="ballShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="{th.shadow_opacity}"/>
-    </filter>
     """
     ring_centers = [(222, 290), (640, 290), (1058, 290)]
     rx, ry = 174.0, 62.0
@@ -1067,7 +1077,8 @@ def render_card_03(fm: FontManager, th: Theme, icons: dict) -> str:
     )
 
     ring_layers = []
-    steps = 24
+    steps = 12
+    shadow_op = "0.14" if th.is_light else "0.28"
     for ri, ring in enumerate(PROFILE["rings"]):
         rcx, rcy = ring_centers[ri]
         col = getattr(th, ring["color_key"])
@@ -1084,8 +1095,7 @@ def render_card_03(fm: FontManager, th: Theme, icons: dict) -> str:
             + c.mono(rcx, rcy + 4, f"RING 0{ri + 1}", size=11, fill=col, anchor="middle")
         )
 
-        back_balls = []
-        front_balls = []
+        ball_uses = []
         for idx, slug in enumerate(ring["tools"]):
             ic = icons[slug]
             icon_col = darken_for_cream(ic["hex"])
@@ -1105,31 +1115,31 @@ def render_card_03(fm: FontManager, th: Theme, icons: dict) -> str:
             d0 = (math.sin(base_ang) + 1.0) * 0.5
 
             if STATIC:
-                ball_inner = f'<g transform="translate({p0_x:.1f},{p0_y:.1f}) scale({0.64 + d0 * 0.44:.2f})" opacity="{0.45 + d0 * 0.55:.2f}">'
+                ball_inner = f'<g id="rb_{ri}_{idx}" transform="translate({p0_x:.1f},{p0_y:.1f}) scale({0.64 + d0 * 0.44:.2f})" opacity="{0.45 + d0 * 0.55:.2f}">'
                 anim_tags = ""
             else:
-                ball_inner = "<g>"
+                ball_inner = f'<g id="rb_{ri}_{idx}">'
                 anim_tags = (
                     f'<animateTransform attributeName="transform" type="translate" values="{";".join(pts)}" dur="{dur}s" repeatCount="indefinite"/>'
                     f'<animateTransform attributeName="transform" type="scale" additive="sum" values="{";".join(scales)}" dur="{dur}s" repeatCount="indefinite"/>'
                     f'<animate attributeName="opacity" values="{";".join(opacs)}" dur="{dur}s" repeatCount="indefinite"/>'
                 )
 
-            ball_body = (
+            defs += (
                 f"{ball_inner}{anim_tags}"
-                f'<circle r="19" fill="url(#creamBall)" stroke="#8A8175" stroke-width="0.9" filter="url(#ballShadow)"/>'
+                f'<circle cy="3.2" r="19" fill="#000000" opacity="{shadow_op}"/>'
+                f'<circle r="19" fill="url(#creamBall)" stroke="#8A8175" stroke-width="0.9"/>'
                 f'<ellipse cx="-6" cy="-7" rx="7" ry="4" transform="rotate(-25 -6 -7)" fill="#FFFFFF" opacity="0.65"/>'
                 f'<g transform="translate(-10,-10) scale(0.833)"><path d="{ic["path"]}" fill="{icon_col}"/></g>'
                 f"</g>"
             )
-            back_balls.append(ball_body)
-            front_balls.append(ball_body)
+            ball_uses.append(f'<use href="#rb_{ri}_{idx}"/>')
 
         ring_layers.append(
             f"{title_el}\n{ellipse_bg}\n"
-            f'<g clip-path="url(#backClip{ri})">{"".join(back_balls)}</g>\n'
+            f'<g clip-path="url(#backClip{ri})">{"".join(ball_uses)}</g>\n'
             f"{hub}\n"
-            f'<g clip-path="url(#frontClip{ri})">{"".join(front_balls)}</g>'
+            f'<g clip-path="url(#frontClip{ri})">{"".join(ball_uses)}</g>'
         )
 
     legend_rows = []
@@ -1448,21 +1458,20 @@ def render_card_06(fm: FontManager, th: Theme, data: dict, cal: dict) -> str:
         + c.mono(30, gy + 5 * pitch + 13, "Fri", size=11, fill=th.muted)
     )
 
-    cols_svg, sweep_rects = [], []
+    cols_svg = []
     for col_idx in range(min(53, len(weeks))):
         col_cells = []
         for row_idx, d in enumerate(weeks[col_idx]["contributionDays"]):
             cx_cell = gx + col_idx * pitch
             cy_cell = gy + row_idx * pitch
             col_c = heat_color(d["contributionCount"], max_cnt, th.heat)
-            cls_today = " today-cell" if d["date"] == cal["today"] else ""
+            cls_today = ' class="today-cell"' if d["date"] == cal["today"] else ""
             col_cells.append(
                 f'<rect x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell}" height="{cell}" rx="4" '
-                f'fill="{col_c}" class="tc{cls_today}" style="--row:{row_idx}"/>'
+                f'fill="{col_c}"{cls_today}/>'
             )
-            sweep_rects.append(f'<rect x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell}" height="{cell}" rx="4" fill="#FFFFFF"/>')
         delay = round(col_idx * 0.15, 2)
-        cols_svg.append(f'<g class="tcol c{col_idx}" style="--cd:{delay}s">{"".join(col_cells)}</g>')
+        cols_svg.append(f'<g class="tcol" style="--cd:{delay}s">{"".join(col_cells)}</g>')
 
     rail_y = gy - 34
     end_x = gx + 52 * pitch + cell / 2
@@ -1497,22 +1506,22 @@ def render_card_06(fm: FontManager, th: Theme, data: dict, cal: dict) -> str:
     leg.append(c.mono(leg_x + 38 + 6 * 22 + 6, leg_y + 13, "More", size=11.5, fill=th.muted))
 
     defs = f"""
-    <mask id="tetrisMask">{''.join(sweep_rects)}</mask>
+    <clipPath id="tetrisClip"><rect x="{gx}" y="{gy}" width="{53 * pitch:.1f}" height="{7 * pitch:.1f}" rx="4"/></clipPath>
     <linearGradient id="tetrisSweep" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFF7E6" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#FFF7E6" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     """
     sweep_layer = (
-        f'<g mask="url(#tetrisMask)">'
-        f'<rect x="{gx - 120}" y="{gy - 10}" width="120" height="{7 * pitch + 20}" fill="url(#tetrisSweep)" class="light-sweep"/>'
+        f'<g clip-path="url(#tetrisClip)">'
+        f'<rect x="{gx - 120}" y="{gy}" width="120" height="{7 * pitch:.1f}" fill="url(#tetrisSweep)" class="light-sweep"/>'
         f"</g>"
     )
 
     travel_dx = end_x - start_x
     css = f"""
-    .tcol {{ animation: colDrop 16s cubic-bezier(.22,.61,.36,1) infinite; animation-delay: var(--cd); transform-box: fill-box; transform-origin: center; }}
+    .tcol {{ animation: colDrop 16s cubic-bezier(.22,.61,.36,1) infinite; animation-delay: var(--cd); }}
     .crane {{ animation: craneMove 16s linear infinite; }}
     .light-sweep {{ animation: sweepPass 16s ease-in-out infinite; }}
     .today-cell {{ stroke: {th.butter}; stroke-width: 1.6; animation: todayPulse 2s ease-in-out infinite; }}
@@ -1520,8 +1529,7 @@ def render_card_06(fm: FontManager, th: Theme, data: dict, cal: dict) -> str:
       0% {{ opacity: 0; transform: translateY(-90px); }}
       4.5% {{ opacity: 1; transform: translateY(5px); }}
       6.5%, 78% {{ opacity: 1; transform: translateY(0); }}
-      85% {{ opacity: 0.7; transform: scale(1.12); }}
-      90%, 100% {{ opacity: 0; transform: scale(0.2); }}
+      88%, 100% {{ opacity: 0; transform: translateY(16px); }}
     }}
     @keyframes craneMove {{
       0% {{ transform: translateX(0); opacity: 1; }}
@@ -1931,12 +1939,6 @@ def render_link_button(fm: FontManager, th: Theme, icons: dict, link: dict, idx:
     col = getattr(th, link["color_key"])
     delay = round(idx * 0.28, 2)
 
-    defs = f"""
-    <filter id="uGlow{idx}" x="-20%" y="-80%" width="140%" height="260%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    """
     css = f"""
     .ul{idx} {{ animation: glowPulse 3.2s ease-in-out infinite; animation-delay: {delay}s; }}
     @keyframes glowPulse {{ 0%,100%{{opacity:0.55;}} 50%{{opacity:1;}} }}
@@ -1945,9 +1947,10 @@ def render_link_button(fm: FontManager, th: Theme, icons: dict, link: dict, idx:
         card_frame(W, H, fill=th.bg, stroke=th.border, radius=14)
         + f'<g transform="translate(16,20) scale(0.9)"><path d="{ic["path"]}" fill="{col}"/></g>'
         + c.text(46, 36, link["label"], weight=700, size=14, fill=th.text)
-        + f'<rect x="16" y="51" width="140" height="3" rx="1.5" fill="{col}" filter="url(#uGlow{idx})" class="ul{idx}"/>'
+        + f'<rect x="14" y="49.5" width="144" height="6" rx="3" fill="{col}" opacity="0.22" class="ul{idx}"/>'
+        + f'<rect x="16" y="51" width="140" height="3" rx="1.5" fill="{col}" class="ul{idx}"/>'
     )
-    return c.render(body, css=css, defs=defs, title=link["label"])
+    return c.render(body, css=css, title=link["label"])
 
 
 def render_footer(fm: FontManager, th: Theme) -> str:
