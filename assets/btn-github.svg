@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 50" width="250" height="50" role="img" aria-label="GITHUB ↗">
-  <rect x="2" y="2" width="246" height="46" rx="8" fill="#0E0B20" stroke="#FB7185" stroke-width="1.5"/>
-  <circle cx="22" cy="25" r="4" fill="#FB7185"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
-  <text x="135" y="22" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#FB7185">FOLLOW // REPOS</text>
-  <text x="135" y="39" text-anchor="middle" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#F8FAFC">GITHUB ↗</text>
-</svg>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 48" width="1200" height="48" role="img" aria-label="Observability telemetry note">
-  <rect x="2" y="2" width="1196" height="44" rx="8" fill="#0A0E14" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1.1"/>
-  <circle cx="24" cy="24" r="3.5" fill="#F97316"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
-  <text x="38" y="28" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#94A3B8">
-    <tspan fill="#14B8A6" font-weight="700">OBSERVABILITY // </tspan>Click any graph above to open live interactive GitHub views, or expand the panels below for deeper telemetry.
-  </text>
-</svg>
