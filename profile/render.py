@@ -815,29 +815,38 @@ def render_card_01(fm: FontManager, th: Theme, icons: dict, data: dict, cal: dic
             f'</g></g>'
         )
 
-    # Group ~320 tiles into 24 sector clusters so mobile GPUs animate 24 layers instead of 400+
+    # Group ~333 tiles into 16 sector clusters with explicit keyframes (no CSS var() for universal mobile support)
     rng = random.Random(9460)
     clusters: dict[int, list[tuple[float, float, str]]] = {}
     for (tx, ty, tcol) in tiles:
-        ang_bin = int(((math.atan2(ty, tx) + math.pi) / (2 * math.pi)) * 12) % 12
+        ang_bin = int(((math.atan2(ty, tx) + math.pi) / (2 * math.pi)) * 8) % 8
         rad_bin = 0 if (tx * tx + ty * ty) < (52.0 * 52.0) else 1
         clusters.setdefault(ang_bin * 2 + rad_bin, []).append((tx, ty, tcol))
 
     tile_els = []
+    tile_css = []
     for cid, c_tiles in sorted(clusters.items()):
         mx = sum(t[0] for t in c_tiles) / len(c_tiles)
         my = sum(t[1] for t in c_tiles) / len(c_tiles)
-        dx = rng.randint(-170, 170)
-        dy = rng.randint(-170, 170)
-        rot = rng.randint(-180, 180)
-        delay = round((cid % 12) * 0.08, 2)
+        dx = rng.randint(-165, 165)
+        dy = rng.randint(-165, 165)
+        rot = rng.randint(-160, 160)
+        delay = round((cid % 8) * 0.08, 2)
         rects = "".join(
             f'<rect x="{tx - mx - 4.4:.1f}" y="{ty - my - 4.4:.1f}" width="8.8" height="8.8" rx="1.8" fill="{tcol}"/>'
             for (tx, ty, tcol) in c_tiles
         )
         tile_els.append(
             f'<g transform="translate({cx + mx:.1f},{cy + my:.1f})">'
-            f'<g class="mt" style="--dx:{dx}px;--dy:{dy}px;--r:{rot}deg;--d:{delay}s">{rects}</g></g>'
+            f'<g class="mt mc{cid}">{rects}</g></g>'
+        )
+        tile_css.append(
+            f".mc{cid}{{animation:mt{cid} 10s cubic-bezier(.22,.61,.36,1) {delay}s infinite;}}"
+            f"@keyframes mt{cid}{{0%{{opacity:0;transform:translate({dx}px,{dy}px) rotate({rot}deg) scale(0.3);}}"
+            f"16%,32%{{opacity:1;transform:translate(0,0) rotate(0deg) scale(1);}}"
+            f"40%,74%{{opacity:0;transform:translate(0,0) rotate(0deg) scale(1);}}"
+            f"82%{{opacity:1;transform:translate(0,0) rotate(0deg) scale(1);}}"
+            f"94%,100%{{opacity:0;transform:translate({dx}px,{dy}px) rotate({rot}deg) scale(0.3);}}}}"
         )
 
     rx = 455
@@ -912,9 +921,8 @@ def render_card_01(fm: FontManager, th: Theme, icons: dict, data: dict, cal: dic
 
     css = f"""
     .spin {{ transform-origin: {cx}px {cy}px; animation: spinRing 12s linear infinite; }}
-    .mt {{ animation: tileLoop 14s cubic-bezier(.22,.61,.36,1) infinite; animation-delay: var(--d); }}
-    .av-real {{ animation: photoLoop 14s ease-in-out infinite; }}
-    .sweep {{ animation: scanSweep 14s ease-in-out infinite; }}
+    .av-real {{ animation: photoLoop 10s ease-in-out infinite; }}
+    .sweep {{ animation: scanSweep 10s ease-in-out infinite; }}
     .cursor {{ animation: blink 0.85s steps(2, start) infinite; }}
     .role {{ opacity: 0; }}
     .r0 {{ animation: roleCycle 12s steps(1, end) infinite 0s; }}
@@ -924,28 +932,22 @@ def render_card_01(fm: FontManager, th: Theme, icons: dict, data: dict, cal: dic
     .role_static {{ opacity: 1; }}
     .role_hide {{ opacity: 0; }}
     @keyframes spinRing {{ to {{ transform: rotate(360deg); }} }}
-    @keyframes tileLoop {{
-      0% {{ opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.3); }}
-      14%, 30% {{ opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }}
-      38%, 82% {{ opacity: 0; transform: translate(0, 0) rotate(0deg) scale(1); }}
-      94%, 100% {{ opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.3); }}
-    }}
     @keyframes photoLoop {{
-      0%, 26% {{ opacity: 0; }}
-      35%, 82% {{ opacity: 1; }}
-      91%, 100% {{ opacity: 0; }}
+      0%, 28% {{ opacity: 0; }}
+      38%, 74% {{ opacity: 1; }}
+      83%, 100% {{ opacity: 0; }}
     }}
     @keyframes scanSweep {{
       0%, 40% {{ transform: translate(-220px, -220px); opacity: 0; }}
-      46% {{ opacity: 1; }}
-      58%, 100% {{ transform: translate(220px, 220px); opacity: 0; }}
+      48% {{ opacity: 1; }}
+      60%, 100% {{ transform: translate(220px, 220px); opacity: 0; }}
     }}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
     @keyframes roleCycle {{
       0%, 24.9% {{ opacity: 1; }}
       25%, 100% {{ opacity: 0; }}
     }}
-    """
+    """ + "\n".join(tile_css)
     if STATIC:
         css += "\n.mt{display:none!important;} .av-real{opacity:1!important;} .sweep{display:none!important;}"
 
@@ -961,7 +963,7 @@ def render_card_01(fm: FontManager, th: Theme, icons: dict, data: dict, cal: dic
     <circle cx="{cx}" cy="{cy}" r="96" fill="{th.surface}"/>
     <g clip-path="url(#avClip)">
       {''.join(tile_els)}
-      <image href="{avatar_b64}" x="{cx - 94}" y="{cy - 94}" width="188" height="188" class="av-real"/>
+      <g class="av-real"><image href="{avatar_b64}" x="{cx - 94}" y="{cy - 94}" width="188" height="188"/></g>
       <rect x="{cx - 120}" y="{cy - 20}" width="240" height="44" transform="rotate(-35 {cx} {cy})" fill="url(#sweepGrad)" class="sweep"/>
     </g>
     {status_bubble}
@@ -1226,11 +1228,12 @@ def render_card_04a(fm: FontManager, th: Theme, data: dict) -> str:
         top_y = by_floor - bh
 
         bar_g = (
-            f'<g class="iso-bar b{i}" style="transform-origin:{bx + bw/2}px {by_floor}px">'
-            f'<polygon points="{bx},{by_floor} {bx + bw},{by_floor} {bx + bw},{top_y:.1f} {bx},{top_y:.1f}" fill="{front_col}"/>'
-            f'<polygon points="{bx + bw},{by_floor} {bx + bw + dx},{by_floor + dy} {bx + bw + dx},{top_y + dy:.1f} {bx + bw},{top_y:.1f}" fill="{side_col}"/>'
-            f'<polygon points="{bx},{top_y:.1f} {bx + bw},{top_y:.1f} {bx + bw + dx},{top_y + dy:.1f} {bx + dx},{top_y + dy:.1f}" fill="{top_col}"/>'
-            f"</g>"
+            f'<g transform="translate({bx},{by_floor})">'
+            f'<g class="iso-bar b{i}">'
+            f'<polygon points="0,0 {bw},0 {bw},{-bh:.1f} 0,{-bh:.1f}" fill="{front_col}"/>'
+            f'<polygon points="{bw},0 {bw + dx},{dy} {bw + dx},{-bh + dy:.1f} {bw},{-bh:.1f}" fill="{side_col}"/>'
+            f'<polygon points="0,{-bh:.1f} {bw},{-bh:.1f} {bw + dx},{-bh + dy:.1f} {dx},{-bh + dy:.1f}" fill="{top_col}"/>'
+            f"</g></g>"
         )
         val_svg = c.mono(bx + bw / 2 + 5, top_y - 18, str(val), size=14, fill=th.text, anchor="middle", cls=f"pop p{i}")
         lbl_svg = c.mono(bx + bw / 2 + 4, by_floor + 24, lbl, size=12, fill=th.muted, anchor="middle")
@@ -1249,14 +1252,24 @@ def render_card_04a(fm: FontManager, th: Theme, data: dict) -> str:
     )
 
     css = """
-    .iso-bar { animation: growBar 6s cubic-bezier(.22,.61,.36,1) infinite; }
-    .b1 { animation-delay: 0.15s; } .b2 { animation-delay: 0.30s; } .b3 { animation-delay: 0.45s; }
-    .pop { opacity: 1; animation: popVal 6s ease-out infinite; }
-    .p1 { animation-delay: 0.15s; } .p2 { animation-delay: 0.30s; } .p3 { animation-delay: 0.45s; }
+    .iso-bar { animation: growBar 5.5s cubic-bezier(.22,.61,.36,1) infinite; }
+    .b1 { animation-delay: 0.14s; } .b2 { animation-delay: 0.28s; } .b3 { animation-delay: 0.42s; }
+    .pop { animation: popVal 5.5s ease-out infinite; }
+    .p1 { animation-delay: 0.14s; } .p2 { animation-delay: 0.28s; } .p3 { animation-delay: 0.42s; }
     .coin-flip { animation: coinFlip 6s ease-in-out infinite; }
-    @keyframes growBar { 0%,75%,100% { transform: scaleY(1); } 84% { transform: scaleY(0.18); } 94% { transform: scaleY(1); } }
-    @keyframes popVal { 0%,75%,100% { opacity: 1; transform: translateY(0); } 84% { opacity: 0.2; transform: translateY(6px); } 94% { opacity: 1; transform: translateY(0); } }
-    @keyframes coinFlip { 0%,72%,100% { transform: scaleX(1); } 82% { transform: scaleX(0.08); } 92% { transform: scaleX(1); } }
+    @keyframes growBar {
+      0% { transform: scaleY(0.15); }
+      18%, 74% { transform: scaleY(1); }
+      88% { transform: scaleY(0.15); }
+      100% { transform: scaleY(1); }
+    }
+    @keyframes popVal {
+      0% { opacity: 0.85; transform: translateY(10px); }
+      18%, 74% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 0.85; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes coinFlip { 0%,68%,100% { transform: scaleX(1); } 80% { transform: scaleX(0.08); } 92% { transform: scaleX(1); } }
     """
     if STATIC:
         css += "\n.iso-bar{transform:scaleY(1)!important;} .pop{opacity:1!important;}"
@@ -1340,7 +1353,7 @@ def render_card_04b(fm: FontManager, th: Theme, data: dict) -> str:
                 f"L {sx1:.2f} {sy1 + extrude:.2f} A {rx} {ry} 0 {sl} 0 {sx0:.2f} {sy0 + extrude:.2f} Z"
             )
 
-        cls = f"sl s{idx}" + (" top-lift" if idx == 0 else "")
+        cls = "sl-top" if idx == 0 else f"sl s{idx}"
         delay = round(idx * 0.14, 2)
         depth_key = math.sin((a0 + a1) * 0.5)
         group = (
@@ -1362,13 +1375,25 @@ def render_card_04b(fm: FontManager, th: Theme, data: dict) -> str:
         )
 
     css = """
-    .sl { opacity: 1; animation: sliceWave 9s cubic-bezier(.22,.61,.36,1) infinite; }
-    .top-lift { animation: liftTop 4.5s ease-in-out infinite; }
-    @keyframes sliceWave { 0%,65%,100% { opacity: 1; transform: translateY(0); } 76% { opacity: 0.35; transform: translateY(-14px); } 88% { opacity: 1; transform: translateY(0); } }
-    @keyframes liftTop { 0%,100% { transform: translateY(0); } 45%,60% { transform: translateY(-10px); } }
+    .sl { animation: sliceWave 6.5s cubic-bezier(.22,.61,.36,1) infinite; }
+    .sl-top { animation: sliceTop 6.5s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes sliceWave {
+      0% { opacity: 0.9; transform: translateY(-20px); }
+      18%, 74% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 0.9; transform: translateY(-16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes sliceTop {
+      0% { opacity: 0.9; transform: translateY(-20px); }
+      18% { opacity: 1; transform: translateY(0); }
+      38%, 58% { opacity: 1; transform: translateY(-11px); }
+      74% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 0.9; transform: translateY(-16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
     """
     if STATIC:
-        css += "\n.sl{opacity:1!important;transform:none!important;} .top-lift{transform:translateY(-6px)!important;}"
+        css += "\n.sl{opacity:1!important;transform:none!important;} .sl-top{opacity:1!important;transform:translateY(-6px)!important;}"
 
     ordered_slices = [g for _, g in sorted(walls_svg, key=lambda item: item[0])]
     body = f"{card_frame(W, H, th.bg, th.border)}\n{header}\n{''.join(ordered_slices)}\n{''.join(legend_svg)}"
@@ -1474,7 +1499,9 @@ def render_card_06(fm: FontManager, th: Theme, data: dict, cal: dict) -> str:
     )
 
     cols_svg = []
-    for col_idx in range(min(53, len(weeks))):
+    col_delays = []
+    num_cols = min(53, len(weeks))
+    for col_idx in range(num_cols):
         col_cells = []
         for row_idx, d in enumerate(weeks[col_idx]["contributionDays"]):
             cx_cell = gx + col_idx * pitch
@@ -1485,8 +1512,9 @@ def render_card_06(fm: FontManager, th: Theme, data: dict, cal: dict) -> str:
                 f'<rect x="{cx_cell:.1f}" y="{cy_cell:.1f}" width="{cell}" height="{cell}" rx="4" '
                 f'fill="{col_c}"{cls_today}/>'
             )
-        delay = round(col_idx * 0.15, 2)
-        cols_svg.append(f'<g class="tcol" style="--cd:{delay}s">{"".join(col_cells)}</g>')
+        delay = round(col_idx * 0.10, 2)
+        cols_svg.append(f'<g class="tcol c{col_idx}">{"".join(col_cells)}</g>')
+        col_delays.append(f".c{col_idx}{{animation-delay:{delay}s;}}")
 
     rail_y = gy - 34
     end_x = gx + 52 * pitch + cell / 2
@@ -1536,25 +1564,25 @@ def render_card_06(fm: FontManager, th: Theme, data: dict, cal: dict) -> str:
 
     travel_dx = end_x - start_x
     css = f"""
-    .tcol {{ animation: colDrop 16s cubic-bezier(.22,.61,.36,1) infinite; animation-delay: var(--cd); }}
-    .crane {{ animation: craneMove 16s linear infinite; }}
-    .light-sweep {{ animation: sweepPass 16s ease-in-out infinite; }}
+    .tcol {{ animation: colDrop 12s cubic-bezier(.22,.61,.36,1) infinite; }}
+    .crane {{ animation: craneMove 12s linear infinite; }}
+    .light-sweep {{ animation: sweepPass 12s ease-in-out infinite; }}
     .today-cell {{ stroke: {th.butter}; stroke-width: 1.6; animation: todayPulse 2s ease-in-out infinite; }}
     @keyframes colDrop {{
-      0% {{ opacity: 0; transform: translateY(-90px); }}
-      4.5% {{ opacity: 1; transform: translateY(5px); }}
-      6.5%, 78% {{ opacity: 1; transform: translateY(0); }}
-      88%, 100% {{ opacity: 0; transform: translateY(16px); }}
+      0% {{ opacity: 0; transform: translateY(-86px); }}
+      5% {{ opacity: 1; transform: translateY(4px); }}
+      7%, 78% {{ opacity: 1; transform: translateY(0); }}
+      89%, 100% {{ opacity: 0; transform: translateY(16px); }}
     }}
     @keyframes craneMove {{
       0% {{ transform: translateX(0); opacity: 1; }}
-      50% {{ transform: translateX({travel_dx:.1f}px); opacity: 1; }}
-      55%, 94% {{ transform: translateX({travel_dx:.1f}px); opacity: 0.25; }}
+      44% {{ transform: translateX({travel_dx:.1f}px); opacity: 1; }}
+      50%, 92% {{ transform: translateX({travel_dx:.1f}px); opacity: 0.25; }}
       100% {{ transform: translateX(0); opacity: 1; }}
     }}
-    @keyframes sweepPass {{ 0%,54%{{transform:translateX(0);}} 72%,100%{{transform:translateX(1320px);}} }}
+    @keyframes sweepPass {{ 0%,48%{{transform:translateX(0);}} 68%,100%{{transform:translateX(1320px);}} }}
     @keyframes todayPulse {{ 0%,100%{{stroke-opacity:1;}} 50%{{stroke-opacity:0.35;}} }}
-    """
+    """ + "".join(col_delays)
     if STATIC:
         css += "\n.tcol{opacity:1!important;transform:none!important;} .crane{transform:translateX(" + f"{travel_dx:.1f}px" + ")!important;} .light-sweep{display:none!important;}"
 
