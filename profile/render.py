@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import random
 import re
+import subprocess
 import urllib.request
 
 from fontTools import subset as ft_subset
@@ -488,6 +489,7 @@ def fetch_github_data(username: str, token: str) -> dict:
     query($login: String!) {
       user(login: $login) {
         name
+        avatarUrl(size: 400)
         createdAt
         followers { totalCount }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
@@ -561,6 +563,7 @@ def fetch_github_data(username: str, token: str) -> dict:
         return {
             "is_sample": False,
             "name": user.get("name") or PROFILE["name"],
+            "avatar_url": user.get("avatarUrl") or f"https://avatars.githubusercontent.com/{username}?s=400",
             "followers": user["followers"]["totalCount"],
             "stars": stars,
             "public_repos": user["repositories"]["totalCount"],
@@ -577,6 +580,21 @@ def fetch_github_data(username: str, token: str) -> dict:
         return build_sample_data()
 
 
+def _http_get_bytes(url: str) -> bytes:
+    """Fetch bytes via urllib, falling back to curl if local SSL handshake resets."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.read()
+    except Exception:
+        res = subprocess.run(
+            ["curl", "-fsSL", "--max-time", "15", "-A", "Mozilla/5.0", url],
+            capture_output=True,
+            check=True,
+        )
+        return res.stdout
+
+
 def scrape_achievements(username: str) -> tuple[list[dict], bool]:
     known = {
         "quickdraw": "Quickdraw",
@@ -590,9 +608,7 @@ def scrape_achievements(username: str) -> tuple[list[dict], bool]:
     }
     url = f"https://github.com/{username}?tab=achievements"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            page = resp.read().decode("utf-8", errors="ignore")
+        page = _http_get_bytes(url).decode("utf-8", errors="ignore")
         found: dict[str, dict] = {}
         for m in re.finditer(r"achievement=([a-z0-9-]+)", page):
             slug = m.group(1)
@@ -617,17 +633,16 @@ def scrape_achievements(username: str) -> tuple[list[dict], bool]:
     ], True
 
 
-def fetch_avatar_and_tiles(username: str) -> tuple[str, str, list[tuple[float, float, str]]]:
+def fetch_avatar_and_tiles(username: str, avatar_url: str | None = None) -> tuple[str, str, list[tuple[float, float, str]]]:
     img: Image.Image | None = None
-    try:
-        req = urllib.request.Request(
-            f"https://avatars.githubusercontent.com/{username}?s=400",
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            img = Image.open(io.BytesIO(resp.read())).convert("RGB")
-    except Exception:
-        img = None
+    urls = [u for u in [avatar_url, f"https://avatars.githubusercontent.com/{username}?s=400"] if u]
+    for url in urls:
+        try:
+            raw = _http_get_bytes(url)
+            img = Image.open(io.BytesIO(raw)).convert("RGB")
+            break
+        except Exception:
+            img = None
 
     if img is None:
         img = Image.new("RGB", (240, 240), (23, 25, 29))
@@ -2036,7 +2051,7 @@ def main() -> None:
 
     data = fetch_github_data(USERNAME, GITHUB_TOKEN)
     achievements, ach_sample = scrape_achievements(USERNAME)
-    avatar_b64, mini_b64, tiles = fetch_avatar_and_tiles(USERNAME)
+    avatar_b64, mini_b64, tiles = fetch_avatar_and_tiles(USERNAME, data.get("avatar_url"))
     cal = compute_calendar_metrics(data["weeks"])
 
     n_dark = render_theme(DARK_THEME, fm, icons, data, cal, achievements, ach_sample, avatar_b64, mini_b64, tiles)
