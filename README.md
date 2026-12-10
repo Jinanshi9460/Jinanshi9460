@@ -6,7 +6,7 @@
   <img src="./profile/cards/dark/01-header.svg" width="100%" alt="Jinanshi — GitHub Profile Header"/>
 </picture>
 
-<img src="https://komarev.com/ghpvc/?username=Jinanshi9460&style=for-the-badge&color=FF8A3D&label=PROFILE+VIEWS" alt="Profile views"/>
+<img src="https://komarev.com/ghpvc/?username=Jinanshi9460&style=for-the-badge&color=FF4D29&label=PROFILE+VIEWS" alt="Profile views"/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/02-about-chat.svg"/>
